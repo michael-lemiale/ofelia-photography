@@ -109,36 +109,48 @@ for f in *.jpg; do rm "$f"; done
 
 ## Step 7: Upload Your Images
 
-### Prepare Your Images
+### Choose a Gallery
 
-Organize your images in a local folder, for example:
+Each page reads from its own folder in the bucket. A photo placed directly under `portfolio/` is not in any gallery and won't show up on the site.
 
-```
-/Users/michael/Photos/portfolio/
-  ├── photo-001.jpg
-  ├── photo-002.jpg
-  └── ...
-```
+| Page                            | R2 folder           |
+| ------------------------------- | ------------------- |
+| Work (`/`)                      | `portfolio/work/`   |
+| Travel (`/travel`)              | `portfolio/travel/` |
+| Events (`/work/events`, hidden) | `portfolio/events/` |
 
 ### Upload Using the Script
+
+The script reads the R2 credentials from `.env`. Bun loads that file automatically.
 
 1. **Dry run** (preview what will be uploaded):
 
    ```bash
-   bun scripts/upload-images.ts ~/Downloads/ofelia-photos-2026 --prefix portfolio/ --dry-run
+   bun scripts/upload-images.ts ~/Downloads/travel-2026 --prefix portfolio/travel/ --dry-run
    ```
 
 2. **Actual upload**:
    ```bash
-   bun scripts/upload-images.ts ~/Downloads/ofelia-photos-2026 --prefix portfolio/
+   bun scripts/upload-images.ts ~/Downloads/travel-2026 --prefix portfolio/travel/
    ```
+
+Subfolders are kept in the upload path. To fill several galleries at once, name local subfolders after the galleries and upload the parent folder with `--prefix portfolio/`:
+
+```
+~/Downloads/ofelia-photos-2026/
+  ├── work/
+  ├── travel/
+  └── events/
+```
 
 The script will:
 
 - Recursively scan for image files (jpg, jpeg, png, webp, avif)
-- Upload them to R2 with the `portfolio/` prefix
+- Upload each file to the given prefix, followed by its path within the source folder
 - Show progress for each file
 - Display a summary when complete
+
+Uploading through the Cloudflare dashboard works too. Put the files in the right gallery folder.
 
 ### Thumbnails and the manifest
 
