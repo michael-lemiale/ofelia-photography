@@ -7,7 +7,7 @@ export const load: PageServerLoad = async ({ platform }) => {
 		site.aboutPortraitKey && publicUrl ? `${publicUrl}/${site.aboutPortraitKey}` : null;
 
 	return {
-		title: 'About | Ofelia Eme',
+		title: 'About | Ofelia Eme Rodríguez',
 		description: site.defaultDescription,
 		ogImage: site.defaultOgImage,
 		portraitUrl
